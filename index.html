@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Special Surprise</title>
+    <style>
+        /* ==========================================
+           CSS DESIGN: Color, Fonts & Animations
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background-color: #0d2319; /* Dark Green Background */
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #ffd700; /* Golden Border */
+            border-radius: 15px;
+            padding: 30px 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            display: none; /* Default me saari screens hidden rahengi */
+        }
+        /* Jo screen active hogi sirf wo dikhegi */
+        .card.active {
+            display: block; 
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1, h2 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        p {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+        }
+        /* Buttons Style */
+        .btn {
+            background: #ffd700;
+            color: #0d2319;
+            border: none;
+            padding: 14px 25px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            width: 100%;
+            margin-bottom: 12px;
+        }
+        .btn:hover {
+            background: #ffffff;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.4);
+            transform: scale(1.02);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid #ffffff;
+            color: #ffffff;
+            margin-top: 15px;
+            box-shadow: none;
+        }
+        /* Dashboard Buttons Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        /* Polaroid Photos Style */
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .polaroid {
+            background: white;
+            padding: 8px;
+            padding-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            border-radius: 4px;
+            transform: rotate(-3deg);
+            transition: 0.3s;
+        }
+        .polaroid:nth-child(even) {
+            transform: rotate(3deg);
+        }
+        .polaroid img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+        .polaroid span {
+            color: #222;
+            font-size: 12px;
+            display: block;
+            margin-top: 8px;
+            font-weight: bold;
+        }
+        /* Video Styling */
+        video {
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid #ffd700;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="screen-welcome" class="card active">
+            <h2>🌙 Eid Mubarak!</h2>
+            <p>Eid ka Chand Mubarak, MUSKAN API! ❤️<br>Tumhare bina meri Eid bilkul adhuri hai. Maine tumhare liye ek chhota sa surprise tayyar kiya hai...</p>
+            <button class="btn" onclick="showScreen('screen-dashboard')">Aapse kuch dekhna hai ❤️</button>
+        </div>
+        <div id="screen-dashboard" class="card">
+            <h2>Eid Special Selection ✨</h2>
+            <p>API, choose your surprise gift below:</p>
+            <div class="grid">
+                <button class="btn" onclick="showScreen('screen-yaadein')">📸 Yaadein (Memories)</button>
+                <button class="btn" onclick="showScreen('screen-khat')">💌 Dil Ki Baat</button>
+                <button class="btn" onclick="showScreen('screen-video')">🎬 Special Video</button>
+            </div>
+            <button class="btn" style="background:#ff4757; color:white; box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);" onclick="showScreen('screen-final')">Finally... 🤍</button>
+        </div>
+        <div id="screen-yaadein" class="card">
+            <h2>Eid Memories 🤍</h2>
+            <div class="gallery">
+                <div class="polaroid">
+                    <img src="picture/image.jpg" alt="Memory 1">
+                    <span>💗</span>
+                </div>
+                <div class="polaroid">
+                    <img src="picture/image1.jpg" alt="Memory 2">
+                    <span>💗</span>
+                </div>
+            </div>
+            <button class="btn btn-secondary" onclick="showScreen('screen-dashboard')">⬅️ Back to Dashboard</button>
+        </div>
+        <div id="screen-khat" class="card">
+            <h2>Mere Dil Se... ❤️</h2>
+            <p style="text-align: left; font-style: italic; white-space: pre-line;">
+                Is Eid par main Allah se sirf tumhari khushi mangta hoon. Tum mere liye wo chand ho jo meri poori duniya roshan karta hai.
+                
+                Jab se tum meri zindagi mein aayi ho, har khushi dugni ho gayi hai. Main wada karta hoon ke hamesha tumhara sath nibhaunga.
+                
+                Hamesha mere sath rehna! 💍
+            </p>
+            <button class="btn btn-secondary" onclick="showScreen('screen-dashboard')">⬅️ Back to Dashboard</button>
+        </div>
+        <div id="screen-video" class="card">
+            <h2>A Surprise for You 🎬</h2>
+            <video src="video/video1.mp4" controls></video>
+            <button class="btn btn-secondary" onclick="showScreen('screen-dashboard')">⬅️ Back to Dashboard</button>
+        </div>
+        <div id="screen-final" class="card">
+            <h2>Forever To Go! 💍</h2>
+            <p>API, Eidi aati jaati rahegi, lekin mera pyaar tumhare liye hamesha waise hi rahega. Tum mera sukoon ho.<br><br><b>Together Always... ❤️</b></p>
+            <img src="picture/image2.jpg" style="width:100%; border-radius:10px; border: 1px solid #ffd700;" alt="Together">
+        </div>
+    </div>
+    <script>
+        /* ==========================================
+           JAVASCRIPT: Screens Switch Karne Ka Logic
+           ========================================== */
+        function showScreen(screenId) {
+            // Pehle saari screens ko hide karo
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => card.classList.remove('active'));
+            
+            // Jo screen mangaai gayi hai, use show karo
+            document.getElementById(screenId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
